@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集昇華實驗室 🧪🫧 | 一起開搞你的第一份作品集吧！</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-cta: #F6A6C1;
+            --accent-pink: #E85D8F;
+            --soft-purple: #C9B8FF;
+            --soft-blue: #AEE3F5;
+            --bg-light: #FFF7FB;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --glass: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Reset & Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Noto Serif TC", serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        /* Background Decorations */
+        .lab-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #FFF7FB 100%);
+        }
+
+        /* SVG Floating Watermarks */
+        .watermark {
+            position: absolute;
+            opacity: 0.1; /* 10% 透明度 */
+            fill: var(--accent-pink);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -50px) rotate(10deg); }
+            66% { transform: translate(-20px, 20px) rotate(-10deg); }
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            opacity: 0.4;
+            filter: blur(8px);
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(246, 166, 193, 0.2);
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        nav a:hover { color: var(--accent-pink); }
+
+        /* Shared Components */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: var(--primary-cta);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(246, 166, 193, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(246, 166, 193, 0.5);
+            background: var(--accent-pink);
+            letter-spacing: 1px;
+        }
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(201, 184, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        .hero-text-card {
+            z-index: 2;
+            position: relative;
+            border: 2px solid rgba(246, 166, 193, 0.3);
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .hero h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 1.5rem;
+            color: var(--accent-pink);
+            margin-bottom: 1.5rem;
+        }
+        .hero-img-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .hero-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h3 {
+            font-size: 2rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 20%; width: 60%; height: 4px;
+            background: var(--soft-purple);
+            border-radius: 10px;
+        }
+
+        /* Bubbles/Problems */
+        .bubble-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .problem-bubble {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 50px;
+            border-left: 8px solid var(--soft-blue);
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.03);
+            max-width: 90%;
+            align-self: flex-start;
+        }
+        .problem-bubble:nth-child(even) {
+            align-self: flex-end;
+            border-left: 0;
+            border-right: 8px solid var(--soft-purple);
+        }
+
+        /* Grid Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        .feature-card:hover { transform: scale(1.03); border-color: var(--soft-purple); }
+        .feature-card span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease-out;
+            color: var(--text-sub);
+        }
+        .faq-item.active .faq-answer {
+            padding: 1rem 1.5rem 2rem 1.5rem;
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        /* Wave Separator */
+        .wave-top {
+            width: 100%;
+            line-height: 0;
+            fill: #ffffff;
+        }
+
+        /* Mobile First Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-img-wrapper {
+                order: -1;
+                max-width: 90%;
+                margin: 0 auto;
+            }
+            .hero-text-card { padding: 1.5rem; }
+            nav { font-size: 0.8rem; gap: 0.8rem; padding: 0.8rem 0.5rem; }
+            .section-title h3 { font-size: 1.6rem; }
+            .container { padding: 3rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lab-bg" id="bubble-container">
+        <svg class="watermark" style="top: 15%; left: 5%; width: 80px;" viewBox="0 0 24 24"><path d="M19,20H5V19L9.5,12V6C9.5,5.4 9.3,5 9,4.7L7.6,3.3L8.3,2.6L9.7,4H14.3L15.7,2.6L16.4,3.3L15,4.7C14.7,5 14.5,5.4 14.5,6V12L19,19V20M10.7,14L10.5,13.7V6H13.5V13.7L13.3,14H10.7Z"/></svg>
+        <svg class="watermark" style="top: 60%; right: 10%; width: 100px; animation-delay: -5s;" viewBox="0 0 24 24"><path d="M18,14H6V12H18M18,18H6V16H18M18,10H6V8H18M6,4V6H18V4H6Z"/></svg>
+        <svg class="watermark" style="bottom: 10%; left: 15%; width: 70px; animation-delay: -2s;" viewBox="0 0 24 24"><path d="M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5Z"/></svg>
+    </div>
+
+    <nav>
+        <a href="#hero">首頁</a>
+        <a href="#concept">理念</a>
+        <a href="#about">關於我</a>
+        <a href="#target">適合誰</a>
+        <a href="#course">資訊</a>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <div class="glass-card hero-text-card">
+                <h2>Laboratory Project</h2>
+                <h1>作品集昇華實驗室 🧪🫧</h1>
+                <p style="margin-bottom: 2rem; font-weight: 700; color: var(--text-sub);">
+                    一起開搞你的第一份作品集吧！<br>
+                    <span style="font-weight: 400; font-style: italic;">把履歷裡的條列，昇華成「看得懂、讀得下去」的經驗 ✨</span>
+                </p>
+                <a href="https://forms.gle/knYE1XZRMV4iqNQL9" class="btn">👉 立即進入實驗室</a>
+            </div>
+            <div class="hero-img-wrapper">
+                <img src="kv.png" alt="作品集昇華實驗室主視覺">
+            </div>
+        </div>
+    </section>
+
+    <section id="concept" style="background: white;">
+        <div class="container" style="text-align: center;">
+            <div class="section-title">
+                <h3>實驗室理念</h3>
+            </div>
+            <p>我們平常說的「昇華」，<br>是不是會想到小學自然課本裡那個——<br>固態直接變成氣態的神奇過程？</p>
+            <p style="margin-top: 1.5rem;">作品集其實也是一樣的概念ㄛ！<br>你做過的社團、校園大使、實習、專案，<br>原本可能只是履歷上的一條一條。</p>
+            <div class="glass-card" style="margin-top: 2rem; border-color: var(--soft-blue);">
+                <p>✨ 它們可以昇華成一份<br><strong>「看得懂、記得住、會被翻回來問」</strong>的經驗。<br><br>這裡，就是你的作品集實驗室ㄛ！🫧</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h3>關於我：大魚 👋</h3>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 600px; margin: 0 auto;">
+                <p>去年這個時候，我對履歷與作品集幾乎是零概念；在 2025 上半年整理後，獲得 <strong>5 場面試、3 個實習 offer</strong>。</p>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 0.5rem;">📍 2 份校園大使經歷</li>
+                    <li style="margin-bottom: 0.5rem;">📍 2 個正在進行中的實習</li>
+                    <li style="margin-bottom: 0.5rem;">📍 2 個大型活動籌備幹部</li>
+                    <li style="margin-bottom: 0.5rem;">📍 2 場商業競賽（佳作與全國第三名）</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="story" style="background: var(--soft-blue); background: linear-gradient(180deg, #ffffff 0%, #f0faff 100%);">
+        <div class="container">
+            <div class="section-title">
+                <h3>為什麼有這個實驗室？</h3>
+            </div>
+            <div style="max-width: 700px; margin: 0 auto; line-height: 2;">
+                <p>去年我甚至覺得：「這不是設計系才要用的嗎？」、「行銷跟這個關聯也太低了吧？」</p>
+                <p>一年後，狠狠打臉我自己 🥲</p>
+                <p>我花了將近 4 個月磨出作品集。問了很多人、走了很多彎路、吃了不少苦嗚嗚 🫠</p>
+                <p>但也因為夠紮實，在面試時能夠讓 HR 記住我。我想陪你一起完成第一份作品集ㄛ！🧪✨</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="target">
+        <div class="container">
+            <div class="section-title">
+                <h3>誰適合來實驗室？</h3>
+            </div>
+            <div class="bubble-grid">
+                <div class="problem-bubble">🫧 大學階段，我該怎麼累積經歷，讓作品集慢慢長出來？</div>
+                <div class="problem-bubble">🫧 到底要放哪些內容，又該怎麼寫，才會讓人願意看下去？</div>
+                <div class="problem-bubble">🫧 已經做了很多事，卻不知道怎麼篩選、怎麼再往前一步？</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="learn">
+        <div class="container">
+            <div class="section-title">
+                <h3>你會學到什麼</h3>
+            </div>
+            <div class="info-grid">
+                <div class="feature-card">
+                    <span>📑</span>
+                    <h4>元素篩選</h4>
+                    <p>作品集該／不該放入哪些元素</p>
+                </div>
+                <div class="feature-card" style="border-top: 5px solid var(--primary-cta);">
+                    <span>👤</span>
+                    <h4>人設打造</h4>
+                    <p>大學階段如何累積作品集，豐富自己的人設</p>
+                </div>
+                <div class="feature-card">
+                    <span>🤖</span>
+                    <h4>AI 助手</h4>
+                    <p>如何運用 AI 修改你的專屬作品集</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="course">
+        <div class="container">
+            <div class="glass-card" style="background: white; border: 2px solid var(--soft-purple); padding: 0; overflow: hidden;">
+                <div style="background: var(--soft-purple); color: white; padding: 1rem; text-align: center; font-weight: 700;">
+                    課程資訊 📅
+                </div>
+                <div style="padding: 2rem;">
+                    <p>📍 <strong>形式｜</strong>線上 Google Meet</p>
+                    <p>⏱️ <strong>時長｜</strong>60 分鐘（含 Q&A）</p>
+                    <p>👥 <strong>名額｜</strong>限額 20 人</p>
+                    <p>💰 <strong>費用｜</strong>400 元</p>
+                    <p>📅 <strong>時間｜</strong>2026／2／13（五）15:00–16:00</p>
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="https://forms.gle/knYE1XZRMV4iqNQL9" class="btn">👉 立即進入實驗室</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="perks" style="background: #FFF0F5;">
+        <div class="container">
+            <div class="section-title">
+                <h3>實驗室補給包 🧫</h3>
+            </div>
+            <div class="info-grid">
+                <div class="glass-card" style="background: white;">
+                    <h4 style="color: var(--accent-pink); margin-bottom: 1rem;">🌟 Canva 模板</h4>
+                    <p>直接建立副本開始製作，省去在模板海洋裡選擇困難的時間！</p>
+                </div>
+                <div class="glass-card" style="background: white;">
+                    <h4 style="color: var(--accent-pink); margin-bottom: 1rem;">🌟 作品集回饋 2 次</h4>
+                    <p>3／10 前完成初稿，可寄檔案或 IG 私訊獲得回饋。逾期就沒有嘍！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h3>常見問題</h3>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">適合哪些人報名？ <span>+</span></div>
+                <div class="faq-answer">如果你是大學生、正在準備實習，或對作品集感到焦慮、卡關的人，都非常適合來實驗室坐下來一起做 🧪</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">完全沒有作品集也可以參加嗎？ <span>+</span></div>
+                <div class="faq-answer">可以！這堂課就是設計給「還沒有作品集」的人。我們會從材料盤點開始，一步一步來。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">臨時有事不能參加怎麼辦？ <span>+</span></div>
+                <div class="faq-answer">請務必提前一天告知，我會協助全額退款。若未事先告知且無故未出席，將無法再報名後續活動。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">上完課後只有半成品也可以問嗎？ <span>+</span></div>
+                <div class="faq-answer">可以的！只要在 3／10 前，不論初稿、半成品，都可以私訊我，我會依照你的狀態給你方向回饋 🤍</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-sub);">
+                ＊本活動為一人作業、名額有限，請在報名前確認時間，避免臨時取消，謝謝大家的體諒 🤍
+            </p>
+            <a href="https://forms.gle/knYE1XZRMV4iqNQL9" class="btn" style="margin-bottom: 2rem;">👉 立即進入實驗室</a>
+            <div>
+                <a href="https://www.instagram.com/studiii_yuuu" target="_blank" style="color: var(--accent-pink); text-decoration: none; font-weight: 700;">IG: @studiii_yuuu</a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.5;">© 2026 作品集昇華實驗室. Designed by Gemini.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Bubble Generator
+        function createBubbles() {
+            const container = document.getElementById('bubble-container');
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 20 + 'px';
+                bubble.style.width = size;
+                bubble.style.height = size;
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = Math.random() * 10 + 10 + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(bubble);
+            }
+        }
+        createBubbles();
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                item.classList.toggle('active');
+                const icon = q.querySelector('span');
+                icon.textContent = item.classList.contains('active') ? '-' : '+';
+            });
+        });
+    </script>
+</body>
+</html>
